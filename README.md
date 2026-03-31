@@ -67,7 +67,7 @@ A real-time cyber attack prediction dashboard built with **FastAPI**, powered by
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/gireeswar18/ML-based-cyber-attack-prediction-using-aws.git
+git clone https://github.com/BALA5013/ML-based-cyber-attack-prediction-using-aws.git
 cd ML-based-cyber-attack-prediction-using-aws
 ```
 
