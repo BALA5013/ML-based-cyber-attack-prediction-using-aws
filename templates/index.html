@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Attack Predictor — Real-Time Dashboard</title>
+    <meta name="description" content="Real-time cyber attack prediction dashboard powered by AWS SageMaker and Amazon Bedrock">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header__icon">🛡️</div>
+            <h1 class="header__title">Cyber Attack Predictor</h1>
+            <p class="header__subtitle">Real-time threat detection powered by SageMaker &amp; Bedrock</p>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span class="status-dot" id="status-dot"></span>
+            <span class="status-text" id="status-text">Initializing…</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn--generate" id="btn-generate">
+                <span class="spinner"></span>
+                <span class="btn-text">⚡ Generate Traffic</span>
+            </button>
+            <button class="btn btn--secondary" id="btn-refresh">
+                🔄 Refresh Results
+            </button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-card__label">Total Predictions</div>
+                <div class="stat-card__value cyan" id="stat-total">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__label">Attacks Detected</div>
+                <div class="stat-card__value red" id="stat-attacks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__label">Safe Traffic</div>
+                <div class="stat-card__value" id="stat-safe">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__label">Unique Attack Types</div>
+                <div class="stat-card__value orange" id="stat-types">0</div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-header">
+            <h2>📊 Prediction Results</h2>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+            <!-- Empty State -->
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <div class="empty-state__icon">🔍</div>
+                <p class="empty-state__text">No predictions yet</p>
+                <p class="empty-state__hint">Click <strong>Generate Traffic</strong> to send data through the pipeline</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast container (injected by JS) -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
